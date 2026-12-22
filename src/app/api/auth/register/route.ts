@@ -3,6 +3,7 @@ import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 import { registerSchema } from "@/lib/validation/auth";
 import { generateToken, hashToken, emailVerifyIdentifier, EMAIL_VERIFY_TTL_MS } from "@/lib/tokens";
+import { isSuperAdmin } from "@/lib/roles";
 import { sendMail, verifyEmailLink } from "@/lib/mail";
 
 export async function POST(req: Request) {
@@ -15,7 +16,8 @@ export async function POST(req: Request) {
   const { name, email, password, phone } = parsed.data;
 
   const existing = await prisma.user.findUnique({ where: { email } });
-  if (existing) {
+  // sign-up does not prove who owns the address, and this one grants admin on login
+  if (existing || isSuperAdmin(email)) {
     return NextResponse.json({ error: "อีเมลนี้ถูกใช้งานแล้ว" }, { status: 409 });
   }
 

@@ -1,5 +1,5 @@
 {
-  "name": "moo-kratha-delivery",
+  "name": "sukorn-nonma",
   "private": true,
   "scripts": {
     "dev": "tsx watch server.ts",

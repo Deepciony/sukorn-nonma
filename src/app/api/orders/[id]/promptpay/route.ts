@@ -16,6 +16,6 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
     return NextResponse.json({ error: "ออเดอร์นี้ไม่ได้ชำระผ่าน PromptPay" }, { status: 400 });
   }
 
-  const payload = promptPayPayload(1.00);
+  const payload = promptPayPayload(Number(order.totalAmount));
   return NextResponse.json({ payload, amount: Number(order.totalAmount) });
 }

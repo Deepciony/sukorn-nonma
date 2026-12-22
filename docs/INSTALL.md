@@ -9,7 +9,8 @@ npm install
 docker run -d --name moo-pg -e POSTGRES_USER=moo -e POSTGRES_PASSWORD=moo \
   -e POSTGRES_DB=moo_kratha -p 5432:5432 postgres:16-alpine
 npx prisma migrate deploy
-npx prisma db seed          # 12 fixed sets + 53 ingredients / 7 categories
+npx prisma db seed          # ingredients / 7 categories
+npx tsx scripts/sync-menu.ts   # sets + à la carte items the shop sells
 npm run dev                 # http://localhost:3100
 ```
 
@@ -67,6 +68,5 @@ Desktop → Postgres → dev server; exits early if :3100 already answers).
 
 ## Deploy notes
 
-Sets and à la carte items are static data, not DB products — ordering them end-to-end requires
-seeding them as `FIXED_SET` products (price ranges must collapse to one price) before the
-`/api/orders` flow will accept them.
+Run `npx tsx scripts/sync-menu.ts` against the production DB after changing sets or à la carte items.
+Without it `/api/orders` rejects them, because orders are priced from DB products.
