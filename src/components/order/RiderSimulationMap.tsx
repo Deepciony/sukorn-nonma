@@ -126,10 +126,9 @@ export function RiderSimulationMap({
         const map = L.map(mapRef.current, { zoomControl: false });
         L.control.zoom({ position: "bottomright" }).addTo(map);
 
-        L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-          attribution: "© OpenStreetMap © CARTO",
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution: "© OpenStreetMap",
           maxZoom: 19,
-          subdomains: "abcd",
         }).addTo(map);
 
         // Custom HTML Icons

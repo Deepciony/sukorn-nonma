@@ -26,12 +26,10 @@ export function LocationPicker({ value, onChange }: { value: LatLng | null; onCh
         const start = value ?? STORE_LOCATION;
         const map = L.map(mapRef.current).setView([start.lat, start.lng], 15);
 
-        // CARTO's basemap CDN — more reliably reachable than OSM's own tile
-        // servers, which some networks rate-limit/block for non-browser traffic.
-        const tiles = L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-          attribution: "© OpenStreetMap © CARTO",
+        // OSM's public tiles need no API key (CARTO's now do).
+        const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution: "© OpenStreetMap",
           maxZoom: 19,
-          subdomains: "abcd",
         }).addTo(map);
 
         let loaded = 0;
