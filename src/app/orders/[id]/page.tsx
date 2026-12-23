@@ -268,7 +268,7 @@ export default function OrderTrackingPage() {
             </div>
           )}
 
-          {order.payment.method === "BANK_TRANSFER" && !order.payment.slipImageUrl && (
+          {order.payment.method === "BANK_TRANSFER" && (!order.payment.slipImageUrl || order.payment.status === "REJECTED") && (
             <div className="mt-4">
               <SlipUploader orderId={order.id} onUploaded={load} />
             </div>

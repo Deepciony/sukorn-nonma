@@ -32,6 +32,8 @@ export async function POST(req: Request, { params }: { params: Promise<{ orderId
 
   const blob = await put(`slips/${order.id}-${Date.now()}-${file.name}`, file, {
     access: "public",
+    // The file is public, so its URL must not be guessable. The SDK default is false since v1.
+    addRandomSuffix: true,
     token: process.env.BLOB_READ_WRITE_TOKEN,
   });
 
